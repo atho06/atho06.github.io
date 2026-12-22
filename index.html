@@ -54,7 +54,11 @@
   </section>
 
   <main>
-    <section class="band" id="about" aria-labelledby="about-title">
+    <div class="silk-divider" id="about-silk" aria-hidden="true">
+      <canvas class="silk-canvas" id="silk-canvas"></canvas>
+    </div>
+
+    <section class="band about-band" id="about" aria-labelledby="about-title">
       <div class="band-inner">
         <div class="band-head">
           <h2 class="band-title" id="about-title">About</h2>
@@ -251,6 +255,7 @@
   <script type="module" src="/src/cursor-lens.tsx"></script>
   <script type="module" src="/src/name-particles.ts"></script>
   <script type="module" src="/src/projects-stage.ts"></script>
+  <script type="module" src="/src/about-silk.ts"></script>
   <script type="module" src="/src/page-transitions.ts"></script>
 
   <script>

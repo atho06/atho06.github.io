@@ -283,6 +283,23 @@ code {
   display: block;
   user-select: none;
   pointer-events: none;
+  /* Softly dissolve the bottom cutout edge straight into the dark background and starfield */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.72) 84%,
+    rgba(0, 0, 0, 0.28) 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.72) 84%,
+    rgba(0, 0, 0, 0.28) 94%,
+    transparent 100%
+  );
 }
 
 /* ---------------- CLEAN ANCHORED SECTIONS BELOW HERO ---------------- */
@@ -334,6 +351,36 @@ code {
   max-width: 44rem;
   font-size: 1.0625rem;
   color: var(--c-blue);
+}
+
+/* ---------------- DRIFTING DISTANT STARS ABOVE ABOUT ---------------- */
+.silk-divider {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: clamp(270px, 40svh, 400px);
+  background-color: transparent;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  margin-top: clamp(-11rem, -18svh, -6rem);
+  margin-bottom: clamp(-3rem, -5svh, -1.5rem);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.silk-divider.is-shown {
+  opacity: 1;
+}
+
+.silk-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.about-band {
+  border-top: none;
+  padding-top: clamp(1rem, 3svh, 2rem);
 }
 
 /* ---------------- PROJECTS FULL-PAGE PORTAL + CONTAINED CAROUSEL ---------------- */
