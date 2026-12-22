@@ -68,27 +68,111 @@
       </div>
     </section>
 
-    <section class="band" id="projects" aria-labelledby="projects-title">
-      <div class="band-inner">
-        <div class="band-head">
-          <h2 class="band-title" id="projects-title">Projects</h2>
+    <section class="projects-stage" id="projects" aria-labelledby="projects-title">
+      <div class="projects-sticky">
+        <div class="projects-portal" id="projects-portal">
+          <!-- Inner clipped frame: the entire 6-project carousel lives well inside this box -->
+          <div class="projects-portal-inner" id="projects-portal-inner">
+            <p class="projects-portal-kicker">Selected Work</p>
+            <div class="projects-bg-carousel" id="projects-carousel">
+              <div class="projects-bg-track">
+                <article class="projects-bg-card">
+                  <img src="./assets/images/proj-care.jpg" alt="CARE project artwork" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">CARE</p>
+                    <p class="projects-card-desc">Hybrid control layer separating AI intent reasoning from safe, policy-gated execution.</p>
+                  </div>
+                </article>
+                <article class="projects-bg-card">
+                  <img src="./assets/images/proj-securehome.jpg" alt="SecureHome project artwork" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">SecureHome</p>
+                    <p class="projects-card-desc">Privacy-first ESP32 smart security platform with RFID access, AI vision, and MQTT alerts.</p>
+                  </div>
+                </article>
+                <article class="projects-bg-card">
+                  <img src="./assets/images/proj-align.jpg" alt="Align project artwork" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">Align</p>
+                    <p class="projects-card-desc">Multi-tenant shared calendar for study groups with private rooms and automated email invites.</p>
+                  </div>
+                </article>
+                <article class="projects-bg-card">
+                  <img src="./assets/images/proj-healthcare.jpg" alt="Trust-Aware Bedside Monitor artwork" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">Trust-Aware Bedside Monitor</p>
+                    <p class="projects-card-desc">Edge hospital monitoring with live waveforms, sensor trust scores, and nurse station alerts.</p>
+                  </div>
+                </article>
+                <article class="projects-bg-card">
+                  <img src="./assets/images/proj-antara.jpg" alt="Antara project artwork" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">Antara</p>
+                    <p class="projects-card-desc">Private, offline-first clinical NLP and reflection platform designed for women.</p>
+                  </div>
+                </article>
+                <article class="projects-bg-card">
+                  <img src="./assets/images/proj-symptoms.jpg" alt="Symptoms to Disease artwork" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">Symptoms to Disease</p>
+                    <p class="projects-card-desc">Visual analytics case study decoding clinical complexity, overlap, and dataset imbalance.</p>
+                  </div>
+                </article>
+
+                <!-- Duplicated set for seamless infinite loop -->
+                <article class="projects-bg-card" aria-hidden="true">
+                  <img src="./assets/images/proj-care.jpg" alt="" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">CARE</p>
+                    <p class="projects-card-desc">Hybrid control layer separating AI intent reasoning from safe, policy-gated execution.</p>
+                  </div>
+                </article>
+                <article class="projects-bg-card" aria-hidden="true">
+                  <img src="./assets/images/proj-securehome.jpg" alt="" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">SecureHome</p>
+                    <p class="projects-card-desc">Privacy-first ESP32 smart security platform with RFID access, AI vision, and MQTT alerts.</p>
+                  </div>
+                </article>
+                <article class="projects-bg-card" aria-hidden="true">
+                  <img src="./assets/images/proj-align.jpg" alt="" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">Align</p>
+                    <p class="projects-card-desc">Multi-tenant shared calendar for study groups with private rooms and automated email invites.</p>
+                  </div>
+                </article>
+                <article class="projects-bg-card" aria-hidden="true">
+                  <img src="./assets/images/proj-healthcare.jpg" alt="" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">Trust-Aware Bedside Monitor</p>
+                    <p class="projects-card-desc">Edge hospital monitoring with live waveforms, sensor trust scores, and nurse station alerts.</p>
+                  </div>
+                </article>
+                <article class="projects-bg-card" aria-hidden="true">
+                  <img src="./assets/images/proj-antara.jpg" alt="" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">Antara</p>
+                    <p class="projects-card-desc">Private, offline-first clinical NLP and reflection platform designed for women.</p>
+                  </div>
+                </article>
+                <article class="projects-bg-card" aria-hidden="true">
+                  <img src="./assets/images/proj-symptoms.jpg" alt="" width="760" height="475">
+                  <div class="projects-card-body">
+                    <p class="projects-card-title">Symptoms to Disease</p>
+                    <p class="projects-card-desc">Visual analytics case study decoding clinical complexity, overlap, and dataset imbalance.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sliding cover card that pulls aside to uncover the carousel behind it -->
+          <div class="projects-cover-clip" aria-hidden="true">
+            <div class="projects-cover-card" id="projects-cover-card"></div>
+          </div>
+
+          <h2 class="projects-portal-title" id="projects-title">Projects</h2>
         </div>
-        <ul class="work-list">
-          <li class="work-row">
-            <span class="work-year mono-num">2026</span>
-            <div>
-              <p class="work-name">Project slot one</p>
-              <p class="work-desc">Real demo link and description can be added here.</p>
-            </div>
-          </li>
-          <li class="work-row">
-            <span class="work-year mono-num">2025</span>
-            <div>
-              <p class="work-name">Project slot two</p>
-              <p class="work-desc">Real demo link and description can be added here.</p>
-            </div>
-          </li>
-        </ul>
       </div>
     </section>
 
@@ -166,6 +250,7 @@
   <script type="module" src="/src/nav-lens.tsx"></script>
   <script type="module" src="/src/cursor-lens.tsx"></script>
   <script type="module" src="/src/name-particles.ts"></script>
+  <script type="module" src="/src/projects-stage.ts"></script>
   <script type="module" src="/src/page-transitions.ts"></script>
 
   <script>
