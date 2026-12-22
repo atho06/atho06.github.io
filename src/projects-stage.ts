@@ -24,9 +24,9 @@ function initProjectsStage() {
     ticking = false;
     const rect = stage.getBoundingClientRect();
     const vh = window.innerHeight;
-    // Wait until Projects is centered in the middle of the screen before slowly opening,
-    // and zoom back down into the initial box when scrolling past it.
-    const inActiveZone = rect.top <= vh * 0.2 && rect.bottom >= vh * 0.8;
+    // Open once Projects is centered; keep it fully pinned and open across the entire 220svh stage,
+    // then smoothly zoom back down into the compact box only as you actually leave the section.
+    const inActiveZone = rect.top <= vh * 0.16 && rect.bottom >= vh * 0.84;
     stage.classList.toggle("is-open", inActiveZone);
   };
 
