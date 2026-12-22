@@ -1,3 +1,5 @@
+export {};
+
 const WIPE_FLAG = "page-wipe-in";
 const WIPE_MS = 460;
 
