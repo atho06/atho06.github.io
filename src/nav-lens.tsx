@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 import { GlassLens } from "./components/liquid-glass/glass-lens";
@@ -15,6 +15,51 @@ type SectionId = (typeof NAV_ITEMS)[number]["id"];
 function GlassNav() {
   const [active, setActive] = useState<SectionId>("home");
   const lockUntilRef = useRef(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const sliderRef = useRef<HTMLSpanElement>(null);
+  const itemRefs = useRef<Partial<Record<SectionId, HTMLAnchorElement | null>>>({});
+
+  const moveSlider = (id: SectionId, instant = false) => {
+    const track = trackRef.current;
+    const slider = sliderRef.current;
+    const item = itemRefs.current[id];
+    if (!track || !slider || !item) return;
+
+    const tr = track.getBoundingClientRect();
+    const ir = item.getBoundingClientRect();
+    const x = ir.left - tr.left;
+    const w = ir.width;
+
+    if (instant) {
+      slider.style.transition = "none";
+      slider.style.transform = `translate3d(${x}px, 0, 0)`;
+      slider.style.width = `${w}px`;
+      void slider.offsetWidth;
+      slider.style.transition = "";
+    } else {
+      slider.style.transform = `translate3d(${x}px, 0, 0)`;
+      slider.style.width = `${w}px`;
+    }
+  };
+
+  useLayoutEffect(() => {
+    moveSlider(active, true);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => moveSlider(active, true));
+    }
+    // Initial positioning only on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    moveSlider(active, false);
+  }, [active]);
+
+  useEffect(() => {
+    const onResize = () => moveSlider(active, true);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, [active]);
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -64,8 +109,9 @@ function GlassNav() {
     const target = document.getElementById(id);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    lockUntilRef.current = performance.now() + (reduced ? 0 : 750);
+    lockUntilRef.current = performance.now() + (reduced ? 0 : 1050);
     setActive(id);
+    moveSlider(id, reduced);
 
     if (target) {
       target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
@@ -75,17 +121,22 @@ function GlassNav() {
 
   return (
     <div
+      ref={trackRef}
       role="radiogroup"
       aria-label="Primary navigation"
       data-glass-host=""
       className="glass-nav-track"
     >
       <GlassLens value={active} orientation="horizontal" />
+      <span ref={sliderRef} className="glass-nav-slider" aria-hidden="true" />
       {NAV_ITEMS.map((item) => {
         const selected = item.id === active;
         return (
           <a
             key={item.id}
+            ref={(el) => {
+              itemRefs.current[item.id] = el;
+            }}
             role="radio"
             aria-checked={selected}
             aria-current={selected ? "page" : undefined}

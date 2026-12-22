@@ -156,8 +156,21 @@ code {
   transition: none;
 }
 
-.glass-nav-track[data-glass-traveling] .glass-nav-item.is-active {
-  color: rgba(234, 220, 200, 0.72);
+/* Visible solid #EADCC8 sliding pill behind labels, synced with the WebGL2 GlassLens travelling on top */
+.glass-nav-slider {
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: 0;
+  z-index: 5;
+  width: 0;
+  border-radius: 999px;
+  background-color: var(--c-ink);
+  pointer-events: none;
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, width;
 }
 
 .glass-nav-highlight {
@@ -165,7 +178,19 @@ code {
   inset: 0;
   border-radius: 999px;
   background-color: var(--c-ink);
+  opacity: 0;
   pointer-events: none;
+}
+
+/* Keep active label dark and legible over the sliding #EADCC8 pill */
+.glass-nav-track[data-glass-traveling] .glass-nav-item.is-active {
+  color: var(--c-bg-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-nav-slider {
+    transition: none;
+  }
 }
 
 .glass-nav-label {
