@@ -153,6 +153,29 @@ function initPageTransitions() {
     event.preventDefault();
     navigateWithWipe(url.href, isExternal);
   });
+  // Enlarge each section heading smoothly when scrolling into view.
+  const sectionTitles = Array.from(document.querySelectorAll<HTMLElement>(".band, .cta-footer-stage"))
+    .map((section) => ({ section, title: section.querySelector<HTMLElement>(".band-title") }))
+    .filter((pair): pair is { section: HTMLElement; title: HTMLElement } => pair.title !== null);
+
+  if (sectionTitles.length > 0) {
+    if (reduced() || !("IntersectionObserver" in window)) {
+      for (const { title } of sectionTitles) title.classList.add("is-active");
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const match = sectionTitles.find((pair) => pair.section === entry.target);
+            if (!match) continue;
+            match.title.classList.toggle("is-active", entry.isIntersecting);
+          }
+        },
+        { rootMargin: "-15% 0px -25% 0px", threshold: 0.05 },
+      );
+
+      for (const { section } of sectionTitles) observer.observe(section);
+    }
+  }
 }
 
 initPageTransitions();
