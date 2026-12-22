@@ -17,7 +17,19 @@ function GlassNav() {
   const lockUntilRef = useRef(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLSpanElement>(null);
+  const slideTimerRef = useRef<number | null>(null);
   const itemRefs = useRef<Partial<Record<SectionId, HTMLAnchorElement | null>>>({});
+
+  const triggerGlassSlide = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.classList.add("is-sliding");
+    if (slideTimerRef.current !== null) window.clearTimeout(slideTimerRef.current);
+    slideTimerRef.current = window.setTimeout(() => {
+      track.classList.remove("is-sliding");
+      slideTimerRef.current = null;
+    }, 760);
+  };
 
   const moveSlider = (id: SectionId, instant = false) => {
     const track = trackRef.current;
@@ -51,9 +63,23 @@ function GlassNav() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const isMountedRef = useRef(false);
   useEffect(() => {
-    moveSlider(active, false);
+    if (!isMountedRef.current) {
+      isMountedRef.current = true;
+      moveSlider(active, true);
+      return;
+    }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) triggerGlassSlide();
+    moveSlider(active, reduced);
   }, [active]);
+
+  useEffect(() => {
+    return () => {
+      if (slideTimerRef.current !== null) window.clearTimeout(slideTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const onResize = () => moveSlider(active, true);
@@ -109,7 +135,8 @@ function GlassNav() {
     const target = document.getElementById(id);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    lockUntilRef.current = performance.now() + (reduced ? 0 : 1050);
+    lockUntilRef.current = performance.now() + (reduced ? 0 : 1250);
+    if (id !== active && !reduced) triggerGlassSlide();
     setActive(id);
     moveSlider(id, reduced);
 
