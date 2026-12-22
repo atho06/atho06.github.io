@@ -25,15 +25,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:ital,wght@1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+    window.addEventListener("load", () => window.scrollTo(0, 0));
+  </script>
 </head>
 <body>
   <section class="hero" id="home" aria-label="Home">
-    <div class="nav-wrap">
-      <nav class="key-nav" aria-label="Primary navigation">
-        <a class="key-btn" href="#home" aria-current="page">Home</a>
-        <a class="key-btn" href="#about">About</a>
-        <a class="key-btn" href="#projects">Projects</a>
-        <a class="key-btn" href="#contact">Contact Me</a>
+    <div class="nav-wrap" id="nav-wrap">
+      <nav class="glass-nav-track" aria-label="Primary navigation">
+        <a class="glass-nav-item is-active" href="#home" aria-current="page">
+          <span class="glass-nav-highlight" aria-hidden="true"></span>
+          <span class="glass-nav-label">Home</span>
+        </a>
+        <a class="glass-nav-item" href="#about"><span class="glass-nav-label">About</span></a>
+        <a class="glass-nav-item" href="#projects"><span class="glass-nav-label">Projects</span></a>
+        <a class="glass-nav-item" href="#contact"><span class="glass-nav-label">Contact Me</span></a>
       </nav>
     </div>
 
@@ -152,71 +163,9 @@
     </div>
   </main>
 
+  <script type="module" src="/src/nav-lens.tsx"></script>
+
   <script>
-    // Keep active keycap synced with clicks and the section currently in view.
-    (function () {
-      const links = Array.from(document.querySelectorAll(".key-nav .key-btn"));
-      const sections = links
-        .map((link) => {
-          const id = link.getAttribute("href");
-          return id && id.startsWith("#") ? document.querySelector(id) : null;
-        })
-        .filter(Boolean);
-
-      function setActive(id) {
-        links.forEach((link) => {
-          if (link.getAttribute("href") === `#${id}`) {
-            link.setAttribute("aria-current", "page");
-          } else {
-            link.removeAttribute("aria-current");
-          }
-        });
-      }
-
-      links.forEach((link) => {
-        link.addEventListener("click", () => {
-          const id = link.getAttribute("href")?.slice(1);
-          if (id) setActive(id);
-        });
-      });
-
-      if (!sections.length) return;
-
-      let ticking = false;
-      function syncFromScroll() {
-        ticking = false;
-        const marker = window.scrollY + window.innerHeight * 0.35;
-        let current = sections[0].id;
-
-        for (const section of sections) {
-          const top = section.getBoundingClientRect().top + window.scrollY;
-          if (top <= marker) {
-            current = section.id;
-          }
-        }
-
-        // Ensure Contact Me activates when scrolled all the way to the bottom footer.
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-          current = sections[sections.length - 1].id;
-        }
-
-        setActive(current);
-      }
-
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(syncFromScroll);
-          }
-        },
-        { passive: true }
-      );
-      window.addEventListener("resize", syncFromScroll);
-      syncFromScroll();
-    })();
-
     // Letter-by-letter one-by-one scramble reveal synced across both solid & outline layers.
     (function () {
       const fillHeading = document.getElementById("hero-name-fill");

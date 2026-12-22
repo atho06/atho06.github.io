@@ -74,7 +74,7 @@ code {
   overflow-x: clip;
 }
 
-/* Top-right separate rounded mechanical keycap nav buttons (stays fixed while scrolling) */
+/* Top-right travelling liquid-glass nav bar powered by bilalgursen/liquid-glass GlassLens */
 .nav-wrap {
   position: fixed;
   top: clamp(1.25rem, 3.5svh, 2.5rem);
@@ -83,66 +83,72 @@ code {
   max-width: calc(100vw - 2.5rem);
 }
 
-.key-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: 0.65rem;
+.glass-nav-track {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 220, 200, 0.24);
+  background-color: rgba(19, 27, 36, 0.68);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
 }
 
-.key-btn {
-  box-sizing: content-box;
+.glass-nav-item {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.58rem 1.05rem;
+  height: 2.35rem;
+  padding: 0 1.05rem;
+  border-radius: 999px;
   font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  line-height: 1.1;
+  line-height: 1;
   white-space: nowrap;
-  color: var(--c-bg-deep);
-  background-color: var(--c-ink);
-  border: 1.5px solid var(--c-key-wall);
-  border-bottom: 5px solid var(--c-key-wall);
-  border-radius: 8px;
-  transform: translate3d(0, 0, 0);
-  transition:
-    transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-bottom-width 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    margin-bottom 90ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: rgba(234, 220, 200, 0.72);
   user-select: none;
-  margin-bottom: 0;
+  cursor: pointer;
+  transition: color 180ms ease;
 }
 
-/* Active keycap sits pressed slightly in with crisp cream border on dark surface */
-.key-btn[aria-current="page"] {
-  background-color: var(--c-bg-deep);
+.glass-nav-item:hover {
   color: var(--c-ink);
-  border-color: var(--c-ink);
-  border-bottom-color: var(--c-key-wall);
-  transform: translate3d(0, 2px, 0);
-  border-bottom-width: 3px;
-  margin-bottom: 2px;
 }
 
-/* Hover dips key partway down; click/active presses it fully shut */
-@media (prefers-reduced-motion: no-preference) {
-  .key-btn:hover {
-    transform: translate3d(0, 2px, 0);
-    border-bottom-width: 3px;
-    margin-bottom: 2px;
-  }
+.glass-nav-item.is-active {
+  color: var(--c-bg-deep);
+}
 
-  .key-btn:active {
-    border-color: var(--c-ink);
-    border-bottom-color: var(--c-key-wall);
-    transform: translate3d(0, 4px, 0);
-    border-bottom-width: 1px;
-    margin-bottom: 4px;
-  }
+/* While the WebGL2 GlassLens is in flight, hide the flat pill & keep the text readable under clear glass */
+.glass-nav-track[data-glass-moving] .glass-nav-highlight {
+  opacity: 0;
+}
+
+.glass-nav-track[data-glass-moving] .glass-nav-item {
+  transition: none;
+}
+
+.glass-nav-track[data-glass-traveling] .glass-nav-item.is-active {
+  color: rgba(234, 220, 200, 0.72);
+}
+
+.glass-nav-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background-color: var(--c-ink);
+  pointer-events: none;
+}
+
+.glass-nav-label {
+  position: relative;
+  z-index: 20;
 }
 
 /* Groups overlapping name and portrait so opacity fades cleanly as one layer */
@@ -606,14 +612,17 @@ code {
     max-width: none;
   }
 
-  .key-nav {
-    justify-content: flex-end;
-    gap: 0.45rem;
+  .glass-nav-track {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.15rem;
+    padding: 0.25rem;
   }
 
-  .key-btn {
-    font-size: 0.85rem;
-    padding: 0.5rem 0.8rem;
+  .glass-nav-item {
+    height: 2.15rem;
+    padding: 0 0.6rem;
+    font-size: 0.8rem;
   }
 
   .hero-name {
