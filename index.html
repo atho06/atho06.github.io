@@ -30,8 +30,8 @@
     if (window.location.hash) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
-    window.scrollTo(0, 0);
-    window.addEventListener("load", () => window.scrollTo(0, 0));
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    window.addEventListener("load", () => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
   </script>
 </head>
 <body>
@@ -168,6 +168,8 @@
 
   <script type="module" src="/src/nav-lens.tsx"></script>
   <script type="module" src="/src/cursor-lens.tsx"></script>
+  <script type="module" src="/src/name-particles.ts"></script>
+  <script type="module" src="/src/page-transitions.ts"></script>
 
   <script>
     // Letter-by-letter one-by-one scramble reveal synced across both solid & outline layers.
@@ -259,6 +261,8 @@
 
           if (remaining > 0) {
             requestAnimationFrame(tick);
+          } else {
+            window.dispatchEvent(new Event("hero-name-ready"));
           }
         }
 

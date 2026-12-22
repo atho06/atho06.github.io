@@ -36,6 +36,12 @@ html {
   caret-color: transparent;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 input,
 textarea,
 [contenteditable="true"] {
@@ -129,7 +135,15 @@ code {
   color: var(--c-ink);
 }
 
+.glass-nav-item:not(.is-active):hover .glass-nav-label {
+  scale: 1.08;
+}
+
 .glass-nav-item.is-active {
+  color: var(--c-bg-deep);
+}
+
+.glass-nav-item.is-active:hover {
   color: var(--c-bg-deep);
 }
 
@@ -157,6 +171,8 @@ code {
 .glass-nav-label {
   position: relative;
   z-index: 20;
+  display: inline-block;
+  transition: scale 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Groups overlapping name and portrait so opacity fades cleanly as one layer */
@@ -216,6 +232,16 @@ code {
 .hero-name-stroke .hero-char.is-scrambling {
   color: transparent;
   -webkit-text-stroke: 2px var(--c-blue);
+}
+
+.hero-particles {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero-particles.is-active {
+  opacity: 1;
 }
 
 /* Portrait cutout anchored flush to bottom-right between solid & outline name layers */
@@ -346,6 +372,16 @@ code {
   white-space: nowrap;
   border: 1.5px solid var(--c-accent);
   border-radius: 0;
+  transition: scale 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  scale: 1.05;
+}
+
+.btn:active {
+  scale: 0.98;
 }
 
 .btn-solid {
@@ -469,7 +505,20 @@ code {
   display: inline-block;
   font-size: 0.95rem;
   color: var(--c-ink);
+  border-bottom: 1px solid rgba(234, 220, 200, 0.28);
   white-space: nowrap;
+  transform-origin: left center;
+  transition: scale 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  scale: 1.07;
+  border-bottom-color: var(--c-ink);
+}
+
+.footer-links a:active {
+  scale: 1.01;
 }
 
 .footer-bottom {
@@ -487,10 +536,31 @@ code {
 }
 
 .footer-top {
+  display: inline-block;
   color: var(--c-ink);
   border-bottom: 1px solid var(--c-accent);
   padding-bottom: 0.1rem;
   white-space: nowrap;
+  transform-origin: right center;
+  transition: scale 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-top:hover,
+.footer-top:focus-visible {
+  scale: 1.07;
+}
+
+.footer-top:active {
+  scale: 1.01;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-nav-label,
+  .btn,
+  .footer-links a,
+  .footer-top {
+    transition: none;
+  }
 }
 
 /* Native CSS scroll-driven shrink synced to the frosted footer sliding upward */
@@ -698,6 +768,7 @@ html.nv-active * {
   z-index: 2;
   border-radius: 50%;
   background-color: #EADCC8;
+  border: 1px solid rgba(10, 15, 20, 0.28);
   opacity: 1;
   pointer-events: none;
   transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -706,6 +777,80 @@ html.nv-active * {
 .nv-scope.is-moving .nv-static-fill,
 .nv-scope.is-scrolling .nv-static-fill {
   opacity: 0;
+}
+
+/* ---------------- PAGE LINE WIPE TRANSITION ---------------- */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.page-wipe-curtain {
+  position: absolute;
+  inset: 0;
+  background-color: var(--c-bg-deep);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.page-wipe-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background-color: var(--c-ink);
+  transform: translate3d(-2px, 0, 0);
+  will-change: transform;
+}
+
+.page-wipe.is-held {
+  visibility: visible;
+}
+
+.page-wipe.is-held .page-wipe-curtain {
+  transform: scaleX(1);
+  transform-origin: right center;
+}
+
+.page-wipe.is-held .page-wipe-line {
+  transform: translate3d(0, 0, 0);
+}
+
+.page-wipe.is-covering {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.page-wipe.is-covering .page-wipe-curtain {
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 460ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.page-wipe.is-covering .page-wipe-line {
+  transform: translate3d(100vw, 0, 0);
+  transition: transform 460ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.page-wipe.is-revealing {
+  visibility: visible;
+}
+
+.page-wipe.is-revealing .page-wipe-curtain {
+  transform-origin: right center;
+  transform: scaleX(0);
+  transition: transform 460ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.page-wipe.is-revealing .page-wipe-line {
+  transform: translate3d(100vw, 0, 0);
+  transition: transform 460ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 /* ---------------- RESPONSIVE ---------------- */
