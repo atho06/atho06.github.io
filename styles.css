@@ -32,6 +32,14 @@ html {
   font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  /* Hide accidental blinking typing caret on non-editable page text (e.g. caret browsing) */
+  caret-color: transparent;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  caret-color: var(--c-ink);
 }
 
 body {
@@ -396,14 +404,12 @@ code {
   border-top: 1px solid var(--c-line);
   padding: clamp(3rem, 7svh, 4.75rem) clamp(1.5rem, 5.5vw, 5.25rem) 2rem;
   /* Eased multi-stop gradient tint in #0A0F14 */
-  background-image: linear-gradient(
-    to bottom,
-    rgba(10, 15, 20, 0.56) 0%,
-    rgba(10, 15, 20, 0.68) 22%,
-    rgba(10, 15, 20, 0.78) 52%,
-    rgba(10, 15, 20, 0.88) 78%,
-    rgba(10, 15, 20, 0.95) 100%
-  );
+  background-image: linear-gradient(to bottom,
+      rgba(10, 15, 20, 0.56) 0%,
+      rgba(10, 15, 20, 0.68) 22%,
+      rgba(10, 15, 20, 0.78) 52%,
+      rgba(10, 15, 20, 0.88) 78%,
+      rgba(10, 15, 20, 0.95) 100%);
   -webkit-backdrop-filter: blur(22px) saturate(115%);
   backdrop-filter: blur(22px) saturate(115%);
   view-timeline: --footer-reveal block;
@@ -503,6 +509,7 @@ code {
     transform: translate3d(0, 0, 0) scale(1);
     opacity: 1;
   }
+
   to {
     transform: translate3d(0, -4svh, 0) scale(0.84);
     opacity: 0.42;
@@ -533,7 +540,7 @@ code {
   }
 
   .nav-wrap {
-    animation: rise-nav 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+    animation: rise-nav 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.28s backwards;
   }
 
   .band {
@@ -545,6 +552,7 @@ code {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -554,6 +562,7 @@ code {
   from {
     transform: translate3d(0, 72px, 0);
   }
+
   to {
     transform: translate3d(0, 0, 0);
   }
@@ -563,6 +572,7 @@ code {
   from {
     transform: translate3d(0, 48px, 0);
   }
+
   to {
     transform: translate3d(0, 0, 0);
   }
@@ -573,6 +583,7 @@ code {
     opacity: 0;
     transform: translate3d(0, 36px, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
@@ -584,6 +595,7 @@ code {
     opacity: 0;
     transform: translate3d(0, 56px, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
